@@ -1,0 +1,131 @@
+# frozen_string_literal: true
+
+module SensemakerExt
+  module ScriptRegistrations
+    module_function
+
+    def register!
+      Sensemaker::ScriptRegistry.register(
+        "health_check",
+        backend: :python,
+        logical_name: :health_check,
+        publishable: false,
+        internal: false,
+        requires_input: false,
+        prep_steps: [],
+        i18n_key: "health_check",
+        output_flag: :output_file,
+        artefact_config: {
+          output_basename: ->(_job) { "health-check.txt" },
+          output_suffixes: [],
+          default_input_path: nil,
+          input_suffixes: []
+        },
+        cli_name: "sensemaking-health-check"
+      )
+
+      Sensemaker::ScriptRegistry.register(
+        "categorize",
+        backend: :python,
+        logical_name: :categorize,
+        publishable: false,
+        internal: false,
+        requires_input: true,
+        prep_steps: [],
+        i18n_key: "categorize",
+        output_flag: :output_file,
+        artefact_config: {
+          # categorization_runner writes these under --output_dir (see tools README).
+          output_basename: ->(_job) { "categorized" },
+          output_suffixes: %w[
+            _with_other.csv
+            _with_other_filtered.csv
+            _without_other.csv
+            _without_other_filtered.csv
+            _with_other_topic_tree.txt
+          ],
+          default_input_path: ->(job) {
+            File.join(Sensemaker::Paths.job_directory(job), "input.csv")
+          },
+          input_suffixes: []
+        },
+        cli_name: "sensemaking-categorize"
+      )
+
+      Sensemaker::ScriptRegistry.register(
+        "bridge_scores",
+        backend: :python,
+        logical_name: :advanced,
+        publishable: false,
+        internal: true,
+        requires_input: true,
+        prep_steps: ["categorize"],
+        i18n_key: "bridge_scores",
+        output_flag: :output_file,
+        artefact_config: {
+          output_basename: ->(_job) { "bridging_scores.csv" },
+          output_suffixes: [],
+          default_input_path: lambda { |job|
+            File.join(
+              Sensemaker::Paths.job_directory(job),
+              "categorized_without_other_filtered.csv"
+            )
+          },
+          input_suffixes: []
+        },
+        cli_name: "sensemaking-bridge-scores"
+      )
+
+      Sensemaker::ScriptRegistry.register(
+        "report_text",
+        backend: :python,
+        logical_name: :summary,
+        publishable: false,
+        internal: false,
+        requires_input: true,
+        prep_steps: ["bridge_scores"],
+        i18n_key: "report_text",
+        output_flag: :output_file,
+        artefact_config: {
+          # generate_report_text writes both files under --output_dir (see tools README).
+          output_basename: ->(_job) { "report_data" },
+          output_suffixes: %w[.json _with_opinions.json],
+          default_input_path: lambda { |job|
+            File.join(Sensemaker::Paths.job_directory(job), "bridging_scores.csv")
+          },
+          input_suffixes: []
+        },
+        cli_name: "sensemaking-report-text"
+      )
+
+      Sensemaker::ScriptRegistry.register(
+        "report_ui",
+        backend: :python,
+        logical_name: :report,
+        publishable: true,
+        internal: false,
+        requires_input: true,
+        prep_steps: ["report_text"],
+        i18n_key: "report_ui",
+        output_flag: :output_file,
+        artefact_config: {
+          output_basename: ->(_job) { "report.html" },
+          output_suffixes: [],
+          default_input_path: lambda { |job|
+            File.join(Sensemaker::Paths.job_directory(job), "report_data.json")
+          },
+          input_suffixes: []
+        },
+        cli_name: "sensemaking-report"
+      )
+    end
+
+    def python_cli_for(script)
+      registry = Sensemaker::ScriptRegistry.instance_variable_get(:@registry)
+      config = registry&.[](script.to_s)
+      return unless config && config[:backend] == :python
+
+      config[:cli_name]
+    end
+  end
+end
