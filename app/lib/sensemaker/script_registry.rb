@@ -39,6 +39,13 @@ module Sensemaker
       def output_flag(script) = config_for(script)&.fetch(:output_flag, :output_file)
       def requires_input?(script) = config_for(script)&.fetch(:requires_input, true)
 
+      def requires_llm?(script)
+        config = config_for(script)
+        return true if config.nil?
+
+        config.fetch(:requires_llm, true)
+      end
+
       private
 
         def registry = (@registry ||= {})

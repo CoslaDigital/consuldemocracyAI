@@ -227,4 +227,14 @@ describe Sensemaker::ScriptRegistry do
       expect(Sensemaker::ScriptRegistry.i18n_key(script_id)).to eq("replacement_analysis")
     end
   end
+
+  describe ".requires_llm?" do
+    it "defaults to true for Node scripts" do
+      expect(Sensemaker::ScriptRegistry.requires_llm?("categorization_runner.ts")).to be true
+    end
+
+    it "defaults to true for unknown scripts" do
+      expect(Sensemaker::ScriptRegistry.requires_llm?("unknown")).to be true
+    end
+  end
 end
