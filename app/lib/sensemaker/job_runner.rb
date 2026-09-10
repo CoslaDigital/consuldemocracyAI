@@ -63,7 +63,7 @@ module Sensemaker
 
         artefacts.ensure_directory!
         comments_prepared_count = prepare_input_data
-        return if execute_script.blank?
+        return if execute_script.nil?
 
         attribs = { finished_at: Time.current }
         if artefacts.complete?
