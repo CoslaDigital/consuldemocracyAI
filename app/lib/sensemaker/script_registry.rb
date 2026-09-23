@@ -46,6 +46,16 @@ module Sensemaker
         config.fetch(:requires_llm, true)
       end
 
+      def model_flags(script)
+        return [] unless requires_llm?(script)
+
+        config = config_for(script)
+        return config[:model_flags] if config&.key?(:model_flags)
+        return [] unless backend_for(script) == :node
+
+        [{ role: :primary, flag: "--modelName" }]
+      end
+
       private
 
         def registry = (@registry ||= {})

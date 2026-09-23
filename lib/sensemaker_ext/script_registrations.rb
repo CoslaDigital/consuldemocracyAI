@@ -21,6 +21,7 @@ module SensemakerExt
           default_input_path: nil,
           input_suffixes: []
         },
+        model_flags: [{ role: :primary, flag: "--model_name" }],
         cli_name: "sensemaking-health-check"
       )
 
@@ -49,6 +50,7 @@ module SensemakerExt
           },
           input_suffixes: []
         },
+        model_flags: [{ role: :primary, flag: "--model_name" }],
         cli_name: "sensemaking-categorize"
       )
 
@@ -73,6 +75,7 @@ module SensemakerExt
           },
           input_suffixes: []
         },
+        model_flags: [{ role: :primary, flag: "--model_name" }],
         cli_name: "sensemaking-bridge-scores"
       )
 
@@ -95,6 +98,7 @@ module SensemakerExt
           },
           input_suffixes: []
         },
+        model_flags: [{ role: :primary, flag: "--model_name" }],
         cli_name: "sensemaking-report-text"
       )
 
@@ -117,6 +121,7 @@ module SensemakerExt
           },
           input_suffixes: []
         },
+        model_flags: [{ role: :primary, flag: "--model_name" }],
         cli_name: "sensemaking-propositions"
       )
 
@@ -139,7 +144,11 @@ module SensemakerExt
           },
           input_suffixes: []
         },
-        cli_name: "sensemaking-refine-propositions"
+        cli_name: "sensemaking-refine-propositions",
+        model_flags: [
+          { role: :fast, flag: "--simulated_jury_model_name" },
+          { role: :primary, flag: "--nuanced_propositions_model_name" }
+        ]
       )
 
       Sensemaker::ScriptRegistry.register(
