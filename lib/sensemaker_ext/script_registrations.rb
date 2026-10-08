@@ -184,6 +184,7 @@ module SensemakerExt
         prep_steps: ["report_text"],
         i18n_key: "report_ui",
         output_flag: :output_file,
+        config_schema_path: -> { SensemakerExt::Paths.report_builder_config_schema },
         artefact_config: {
           output_basename: ->(_job) { "report.html" },
           output_suffixes: [],

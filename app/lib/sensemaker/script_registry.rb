@@ -35,6 +35,12 @@ module Sensemaker
       def prep_steps(script) = config_for(script)&.fetch(:prep_steps) || []
       def i18n_key(script) = config_for(script)&.fetch(:i18n_key)
       def artefact_config(script) = config_for(script)&.fetch(:artefact_config)
+
+      def config_schema_path(script)
+        path = config_for(script)&.[](:config_schema_path)
+        path.respond_to?(:call) ? path.call : path
+      end
+
       def scripts_for_logical_name(name) = registry.select { |_, c| c[:logical_name] == name.to_sym }.keys
       def output_flag(script) = config_for(script)&.fetch(:output_flag, :output_file)
       def requires_input?(script) = config_for(script)&.fetch(:requires_input, true)
@@ -124,6 +130,7 @@ module Sensemaker
              publishable: true,
              prep_steps: [ADVANCED],
              i18n_key: "sensemaking_report_ui",
+             config_schema_path: -> { Sensemaker::Paths.report_ui_config_schema },
              artefact_config: {
                output_basename: ->(_job) { "report.html" },
                output_suffixes: [],
