@@ -422,7 +422,7 @@ describe "Tags" do
     create(:tag, :category, name: "Health")
 
     login_as(create(:user))
-    visit new_proposal_path
+    visit new_debate_path
 
     fill_in_tag_list "Education"
 
@@ -438,10 +438,10 @@ describe "Tags" do
     create(:tag, :category, name: "Education")
 
     login_as(create(:user))
-    visit new_proposal_path
+    visit new_debate_path
 
     page.execute_script(<<~JS)
-      document.querySelector("form.proposal-form").addEventListener("submit", function(event) {
+      document.querySelector("form.debate-form").addEventListener("submit", function(event) {
         event.preventDefault();
         document.body.dataset.formSubmitted = "true";
       });
