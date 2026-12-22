@@ -65,11 +65,13 @@ describe Admin::Sensemaker::NewComponent do
         expect(page).to have_css "button[name='quick_action'][value='runner.ts']"
         expect(page).to have_button I18n.t("admin.sensemaker.new.prepare_report")
         expect(page).to have_css(
-          "button[type='button'][command='show-modal'][commandfor='report-config-dialog-sensemaking-report-ui']"
+          "button[type='button'][command='show-modal']" \
+          "[commandfor='report-config-dialog-sensemaking-report-ui']"
         )
         expect(page).to have_css("dialog#report-config-dialog-sensemaking-report-ui")
         expect(page).to have_css(
-          "dialog#report-config-dialog-sensemaking-report-ui button[name='quick_action'][value='sensemaking-report-ui']"
+          "dialog#report-config-dialog-sensemaking-report-ui " \
+          "button[name='quick_action'][value='sensemaking-report-ui']"
         )
         expect(page).not_to have_css ".quick-action-toggle"
       end

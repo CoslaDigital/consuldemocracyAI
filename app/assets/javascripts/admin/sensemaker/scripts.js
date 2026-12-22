@@ -32,7 +32,6 @@
       });
     },
 
-
     handleTempDisable: function() {
       App.AdminSensemakerScripts.applyBusyState.call(this, { currentTarget: this });
     },

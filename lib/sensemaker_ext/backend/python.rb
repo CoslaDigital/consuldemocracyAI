@@ -113,7 +113,6 @@ module SensemakerExt
           artefacts.write_report_config(config)
         end
 
-
         def report_builder_cli
           SensemakerExt::Paths.report_builder_folder.join("bin/cli.js")
         end

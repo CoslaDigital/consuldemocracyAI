@@ -507,7 +507,6 @@ describe Sensemaker::JobArtefacts do
     end
   end
 
-
   describe "#cleanup" do
     include_context "sensemaker paths stubbed"
 
